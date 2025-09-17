@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="tr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Tarım Ürünleri Satış</title>
+	<link rel="stylesheet" href="src/styles.css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+	<header class="site-header">
+		<div class="topbar">
+			<div class="container topbar-inner">
+				<div class="tb-left">
+					<span class="flag">🇹🇷</span> Türkçe
+				</div>
+				<nav class="tb-right">
+					<span id="welcome" class="welcome"></span>
+					
+				</nav>
+			</div>
+		</div>
+		<div class="container header-inner">
+			<a class="logo" href="#">TarımMarket</a>
+			<form class="search" onsubmit="return false;">
+				<input id="searchInput" type="search" placeholder="Ürün ara (ör. gübre, ilaç, sulama)" />
+			</form>
+			<nav class="actions">
+				<button id="cartButton" class="btn icon-btn" aria-label="Sepet">
+					<span>🛒</span>
+					<span id="cartCount" class="badge">0</span>
+				</button>
+			</nav>
+		</div>
+		<div class="nav-cats container">
+			<button class="chip" data-cat="all">Tümü</button>
+			<button class="chip" data-cat="tohum">Tohum</button>
+			<button class="chip" data-cat="gubre">Gübre</button>
+			<button class="chip" data-cat="ilac">Bitki Koruma</button>
+			<button class="chip" data-cat="sulama">Sulama</button>
+			<button class="chip" data-cat="ekipman">Ekipman</button>
+		</div>
+	</header>
+<!-- SUraya fotolar koyabileceğim bi slider istiyorum nasıl yapabilirim-->
+
+<section id="slider" class="slider container">
+    <div class="slides">
+        <div class="slide"><img src="images/tarım1.jpeg" alt="Slide 1"></div>
+        <div class="slide"><img src="images/tarım2.jpg" alt="Slide 2"></div>
+		<div class="slide"><img src="images/tarım2.jpg" alt="Slide 2"></div>
+        
+    </div>
+	
+
+    <button class="prev" onclick="prevSlide()">&#10094;</button>
+    <button class="next" onclick="nextSlide()">&#10095;</button>
+</section>
+	<main class="container">
+		<section id="banner" class="banner">
+			<div class="banner-content">
+				<h1>Sezon İndirimi</h1>
+				<p>Sepette %15 indirim + 500 TL üzeri kargo bedava</p>
+			</div>
+		</section>
+
+		<section class="features">
+			<div class="container features-grid">
+				<div class="feature-item">
+					<div class="icon" aria-hidden="true">
+						<svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path d="M3 7h11l4 4v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" stroke="currentColor" stroke-width="1.5"/>
+							<path d="M14 7v4h4" stroke="currentColor" stroke-width="1.5"/>
+						</svg>
+					</div>
+					<div class="text">
+						<div class="title">Bugün Teslimat</div>
+						<div class="desc">14:00'e kadar verilen siparişler aynı gün kapınızda</div>
+					</div>
+				</div>
+
+				<div class="feature-item">
+					<div class="icon" aria-hidden="true">
+						<svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path d="M12 3l8 4v5c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7l8-4z" stroke="currentColor" stroke-width="1.5"/>
+							<path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.5"/>
+						</svg>
+					</div>
+					<div class="text">
+						<div class="title">Tek Tıkla Güvenli Alışveriş</div>
+						<div class="desc">Bilgileriniz güvende, hızlı ödeme deneyimi</div>
+					</div>
+				</div>
+
+				<div class="feature-item">
+					<div class="icon" aria-hidden="true">
+						<svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path d="M3 12a9 9 0 1 0 9-9" stroke="currentColor" stroke-width="1.5"/>
+							<path d="M3 4v8h8" stroke="currentColor" stroke-width="1.5"/>
+						</svg>
+					</div>
+					<div class="text">
+						<div class="title">Kolay İade</div>
+						<div class="desc">Koşulsuz ve hızlı iade süreci</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section>
+			<h2 class="section-title">Öne Çıkan Ürünler</h2>
+			<div id="productGrid" class="grid"></div>
+		</section>
+	</main>
+
+	<aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+		<div class="cart-header">
+			<h3>Sepet</h3>
+			<button id="closeCart" class="icon-btn" aria-label="Kapat">✖</button>
+		</div>
+		<div id="cartItems" class="cart-items"></div>
+		<div class="cart-footer">
+			<div class="cart-total">
+				<span>Toplam:</span>
+				<strong id="cartTotal">₺0,00</strong>
+			</div>
+			<button id="checkoutBtn" class="btn primary">WhatsApp ile Siparişi Tamamla</button>
+			<p class="wh-tip">Siparişiniz WhatsApp üzerinden iletilecektir.</p>
+		</div>
+	</aside>
+
+	<div id="backdrop" class="backdrop" hidden></div>
+
+	<footer class="site-footer">
+		<div class="container footer-grid">
+			<section class="footer-col footer-brand">
+				<div class="footer-logo">URUN SATIS SITESI</div>
+				<ul class="info">
+					<li><strong>Adres:</strong><br>Demo Mah. Demo Cd. No:10/2<br>Demoilçe/Demoil/Türkiye</li>
+					<li><strong>Telefon:</strong> (000) 000-0000</li>
+					<li><strong>Fax:</strong> (000) 000-0000</li>
+					<li><strong>E-mail:</strong> <a href="mailto:info@deneme.com">info@deneme.com</a></li>
+				</ul>
+			</section>
+
+			<section class="footer-col">
+				<h4>Kategoriler</h4>
+				<ul>
+					<li><a class="cat-link" data-cat="tohum" href="#">Tohum</a></li>
+					<li><a class="cat-link" data-cat="gubre" href="#">Gübre</a></li>
+					<li><a class="cat-link" data-cat="ilac" href="#">Bitki Koruma</a></li>
+					<li><a class="cat-link" data-cat="sulama" href="#">Sulama</a></li>
+					<li><a class="cat-link" data-cat="ekipman" href="#">Ekipman</a></li>
+				</ul>
+			</section>
+
+			<section class="footer-col">
+				<h4>Müşteri Hizmetleri</h4>
+				<ul>
+					<li><a href="yorumlar.html">Yorumlar</a></li>
+					<li><a href="teslimat.html">Teslimat ve İade şartları</a></li>
+					<li><a href="kalite.html">Kalite Politikamız</a></li>
+					<li><a href="mesafe-satis.html">Mesafeli Satış Sözleşmesi</a></li>
+				</ul>
+			</section>
+
+			<section class="footer-col">
+				<h4>Kurumsal</h4>
+				<ul>
+					<li><a href="#">Şirket Profili</a></li>
+					<li><a href="#">Hakkımızda</a></li>
+					<li><a href="#">İş Ortağı</a></li>
+					<li><a href="#">Banka Hesapları</a></li>
+				</ul>
+			</section>
+
+			<section class="footer-col footer-newsletter">
+			
+				<div class="social">
+					<a aria-label="Facebook" href="#">f</a>
+					<a aria-label="Twitter" href="#">t</a>
+					<a aria-label="Google+" href="#">g+</a>
+				</div>
+			</section>
+		</div>
+
+		
+
+		<div class="container footer-bottom">
+			<p>© <span id="year"></span> TarımMarket</p>
+		</div>
+	</footer>
+
+	<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+	<script src="src/config.js"></script>
+	<script src="src/db.js"></script>
+	<script src="src/app.js"></script>
+	<script>
+let currentIndex = 0;
+const slides = document.querySelectorAll('.slide');
+
+function showSlide(index) {
+    const slidesContainer = document.querySelector('.slides');
+    if (index >= slides.length) currentIndex = 0;
+    else if (index < 0) currentIndex = slides.length - 1;
+    else currentIndex = index;
+    slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+}
+
+function nextSlide() { showSlide(currentIndex + 1); }
+function prevSlide() { showSlide(currentIndex - 1); }
+
+// Otomatik geçiş (opsiyonel)
+setInterval(() => { nextSlide(); }, 5000);
+</script>
+</body>
+</html>
+

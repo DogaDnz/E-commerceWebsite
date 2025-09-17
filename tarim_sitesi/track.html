@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sipariş Sorgulama</title>
+	<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+	<main class="container" style="padding: 28px 0;">
+		<h1 style="margin:0 0 16px;">Sipariş Sorgulama</h1>
+		<div class="card">
+			<div class="content">
+				<input id="orderInput" class="text-input" placeholder="Sipariş Numaranız (örn: TM-20250916-0001)">
+				<button id="searchBtn" class="btn primary">Sorgula</button>
+				<div id="result" class="muted" style="margin-top:8px;"></div>
+			</div>
+		</div>
+		<p><a href="index.html">← Anasayfa</a></p>
+	</main>
+	<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+	<script src="src/config.js"></script>
+	<script src="src/db.js"></script>
+	<script>
+		document.getElementById('searchBtn').addEventListener('click', async ()=>{
+			const id=(document.getElementById('orderInput').value||'').trim();
+			const res=document.getElementById('result');
+			if(!id){ res.textContent='Lütfen sipariş numarası girin.'; return; }
+			try{
+				const o = await DB.getOrderById(id);
+				if(!o){ res.textContent='Kayıt bulunamadı.'; return; }
+				const items = o.items || [];
+				const lines = items.map(x=>`• ${x.title} x${x.qty} = ₺${(x.price*x.qty).toLocaleString('tr-TR',{minimumFractionDigits:2})}`).join('\n');
+				res.textContent=`Durum: ${o.status || 'Oluşturuldu'}\nTarih: ${new Date(o.created_at||o.createdAt).toLocaleString('tr-TR')}\nToplam: ₺${Number(o.total||0).toLocaleString('tr-TR',{minimumFractionDigits:2})}\n\nÜrünler:\n${lines}`;
+			}catch(e){ res.textContent=e.message; }
+		});
+	</script>
+</body>
+</html>
+

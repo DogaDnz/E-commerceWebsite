@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Giriş / Kayıt</title>
+	<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+	<main class="container" style="padding: 28px 0;">
+		<h1 style="margin:0 0 16px;">Giriş / Kayıt</h1>
+		<div class="grid" style="grid-template-columns: 1fr 1fr; gap:16px;">
+			<section class="card">
+				<div class="content">
+					<h3 class="title">Giriş Yap</h3>
+					<input id="loginEmail" type="email" placeholder="E-posta" class="text-input">
+					<input id="loginPass" type="password" placeholder="Şifre" class="text-input">
+					<button id="loginBtn" class="btn primary">Giriş Yap</button>
+					<p class="muted" id="loginMsg"></p>
+				</div>
+			</section>
+			<section class="card">
+				<div class="content">
+					<h3 class="title">Kayıt Ol</h3>
+					<input id="regName" type="text" placeholder="Ad Soyad" class="text-input">
+					<input id="regEmail" type="email" placeholder="E-posta" class="text-input">
+					<input id="regPass" type="password" placeholder="Şifre" class="text-input">
+					<button id="regBtn" class="btn">Kayıt Ol</button>
+					<p class="muted" id="regMsg"></p>
+				</div>
+			</section>
+		</div>
+		<p><a href="index.html">← Anasayfa</a></p>
+	</main>
+
+	<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+	<script src="src/config.js"></script>
+	<script src="src/db.js"></script>
+	<script>
+		document.getElementById('regBtn').addEventListener('click', async ()=>{
+			const name=document.getElementById('regName').value.trim();
+			const email=document.getElementById('regEmail').value.trim().toLowerCase();
+			const pass=document.getElementById('regPass').value;
+			const msg=document.getElementById('regMsg');
+			if(!name||!email||!pass){ msg.textContent='Lütfen tüm alanları doldurun.'; return; }
+			try { await DB.signUp({ email, password: pass, name }); msg.textContent='Kayıt oluşturuldu. E-postanızı doğrulayın.'; }
+			catch(e){ msg.textContent=e.message; }
+		});
+		document.getElementById('loginBtn').addEventListener('click', async ()=>{
+			const email=document.getElementById('loginEmail').value.trim().toLowerCase();
+			const pass=document.getElementById('loginPass').value;
+			const msg=document.getElementById('loginMsg');
+			try { await DB.signIn({ email, password: pass }); msg.textContent='Giriş başarılı.'; window.location.href='index.html'; }
+			catch(e){ msg.textContent=e.message; }
+		});
+	</script>
+</body>
+</html>
+
